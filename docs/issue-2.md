@@ -23,6 +23,14 @@ Os valores abaixo são hexadecimais para tipo e rotina, decimais para os estados
 
 A câmera continua em movimento na neve. O direcional desloca Skelerena em relação à câmera. O mod intervém nos estados 12 e 14 e deixa o jogo executar as sequências de ataque até o fim. Soltar R em P1 devolve a próxima decisão à IA.
 
+#### Como validar o nome e o rio
+
+1. Inicie a fase 3 pela entrada da descida de snowboard. Para testes no depurador, selecione o trecho 8 antes da inicialização da fase. A rotina em `$00:C111` consulta a tabela em `$00:C23C` e grava a fase em `$0394`.
+2. Deixe o jogo passar pelos trechos 8, 9 e 10 em sequência. Capture o estado ao entrar na luta. Confira se `$0394` vale 3 e se a entidade `$8040` está ativa.
+3. Recarregue esse mesmo estado com os mods desligados, com P1 e com P2. Confira o nome **SKELERENA** junto à barra de vida e o movimento das ondas durante a luta.
+
+O atalho que alterava apenas `$0390` e `$0392` depois de inicializar a fase 1 preservava o nome **MIRROR MANIAC**. Começar diretamente no trecho 10 também deixava o rio com blocos de gráficos incorretos, mesmo com a fase 3 selecionada. Descarte os estados gerados por esse atalho ao comparar a apresentação.
+
 ### Minichefe voador
 
 A rotina de entrada em `$01:F1F8` registra em `$0470` a posição da entidade de tipo `$0090`. O código em `src/arena.c` verifica a posição, o tipo, a saúde, o plano e o modo de jogo antes de intervir. O índice da entidade pode variar. Não há alteração permanente na ROM ou estado privado do mod.
