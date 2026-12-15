@@ -16,7 +16,7 @@ Save states, controles configuráveis e apresentação Original/HD no Windows.
 <img src="https://img.shields.io/badge/Status-Em%20desenvolvimento-7657C5?style=for-the-badge" alt="Em desenvolvimento">
 </p>
 
-**[⬇ Downloads](https://github.com/emanuelcnjunior/Mighty-Morphin-Power-Rangers---The-Movie-Recomp/releases)** · **[🎮 Como jogar](#-como-jogar)** · **[📸 Galeria](#-galeria)** · **[⌨ Controles](#-controles)** · **[🛠 Compilar](#-para-desenvolvedores)**
+**[⬇ Downloads](https://github.com/emanuelcnjunior/Mighty-Morphin-Power-Rangers---The-Movie-Recomp/releases)** · **[🎮 Como jogar](#-como-jogar)** · **[👾 Chefes jogáveis](#chefes-jogáveis)** · **[⚡ Cheats](#cheats-na-versão-de-desenvolvimento)** · **[📸 Galeria](#-galeria)** · **[⌨ Controles](#-controles)** · **[🛠 Compilar](#-para-desenvolvedores)**
 
 <a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
@@ -28,6 +28,9 @@ Save states, controles configuráveis e apresentação Original/HD no Windows.
 </div>
 
 > **Traga sua própria ROM.** É necessária uma cópia compatível da edição **USA de SNES**, sem cabeçalho de copiador e sem patches. O conteúdo é verificado por **SHA-256**. Nenhuma ROM ou pacote de texturas extraído do jogo acompanha o programa.
+
+> **Novidades na versão de desenvolvimento (`main`)**
+> Assuma o controle dos [7 chefes e do minichefe voador](#chefes-jogáveis) ou desafie um amigo em um duelo local. O launcher também oferece [43 cheats opcionais](#cheats-na-versão-de-desenvolvimento), incluindo vidas e continues infinitos. Esses recursos ainda não fazem parte do ZIP v0.2.1.
 
 ## 🎮 Como jogar
 
@@ -63,14 +66,24 @@ Abra o executável do jogo diretamente para ver o launcher integrado. Antes de j
 
 Inicie uma nova sessão para aplicar a seleção. Se dois códigos alterarem o mesmo endereço, o último selecionado desativa o anterior. Para voltar ao jogo normal, desmarque os cheats e inicie outra sessão.
 
-### Controlar chefes com P1 ou P2 (experimental)
+### Chefes jogáveis
 
-Abra **Mods → Personagens**, escolha uma das opções e inicie uma partida de **um jogador**. Ambas começam desligadas. A seleção de uma desativa a outra.
+Este modo experimental permite controlar o chefe **durante a luta na arena dele**. Você ainda joga o restante da fase com o Ranger.
 
-- **P1 controla chefes com R** — Segure **R** do SNES para comandar o chefe. Enquanto isso, o Ranger fica sem comandos e pode levar dano. Solte **R** para voltar ao Ranger e deixar o chefe com a IA.
-- **P2 controla chefes** — P1 continua com o Ranger. P2 assume o chefe automaticamente. Evite **Start** no segundo controle, pois ele pode iniciar o cooperativo normal.
+1. Abra o executável diretamente e entre em **Mods → Personagens** no launcher integrado.
+2. Escolha um dos modos abaixo. Os dois começam desligados e só um pode ficar ativo por vez.
+3. Inicie uma partida de **um jogador**, inclusive para o duelo local. Aguarde o chefe terminar a entrada na arena.
 
-Espere terminar a entrada do chefe. Use o direcional para mover os chefes móveis e aguarde a conclusão de cada ataque antes de iniciar o próximo.
+| Modo no launcher | Como jogar |
+|---|---|
+| **P1 controla chefes com R** | Segure o botão **R** do SNES e use os comandos da tabela abaixo. Solte **R** para voltar ao Ranger. O Ranger pode sofrer dano enquanto você controla o chefe. |
+| **P2 controla chefes** | P1 joga com o Ranger e P2 assume o chefe automaticamente. Evite apertar **Start** no segundo controle para não iniciar o cooperativo normal. |
+
+**Experimente com a Skelerena na fase 3.** No modo P1, segure **R** e mova o direcional para a esquerda ou a direita para guiar a prancha. Ainda segurando **R**, aperte **Y** para atacar. Solte **R** para voltar a controlar o Ranger.
+
+#### Comandos por fase
+
+Espere o ataque terminar antes de iniciar o próximo. Os botões indicados correspondem ao controle do SNES.
 
 | Fase | Chefe | Comandos |
 |---|---|---|
@@ -84,7 +97,7 @@ Espere terminar a entrada do chefe. Use o direcional para mover os chefes móvei
 
 Também é possível controlar o minichefe voador da área das lojas na primeira fase. Use o direcional para voar, Y para investir e disparar e B para trocar de plano.
 
-Para avançar na campanha, ainda é preciso vencer com o Ranger.
+Para avançar na campanha, vença a luta com o Ranger. Acompanhe o pedido para [jogar a fase inteira como chefe na issue #2](https://github.com/emanuelcnjunior/Mighty-Morphin-Power-Rangers---The-Movie-Recomp/issues/2).
 
 ### Pelo RecompLauncher
 
