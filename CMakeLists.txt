@@ -57,6 +57,8 @@ add_executable(MightyMorphinPowerRangersTheMovieSNESRecomp
     ${_game_entry}
     src/host_contract.c
     src/game_rtl.c
+    src/cheats.c
+    src/arena.c
     src/game_save.c
     src/game_paths.c
     src/gen_stubs.c

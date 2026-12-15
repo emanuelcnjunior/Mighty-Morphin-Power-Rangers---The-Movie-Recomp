@@ -34,6 +34,7 @@
 
 #include "game_rtl.h"
 #include "game_save.h"
+#include "arena.h"
 
 #include "beam_frame_driver.h"
 #include "snes/ppu.h"
@@ -65,6 +66,7 @@ const RtlGameInfo kGameInfo = {
     .title = "mightymorphinpowerrangersthemovie",
     .initialize = NULL,
     .run_frame = &GameRunOneFrame,
+    .frame_begin = &arena_frame_begin,
     .draw_ppu_frame = &GameDrawPpuFrame,
     .save_name_prefix = "save",
     .session_reset = &GameSessionReset,

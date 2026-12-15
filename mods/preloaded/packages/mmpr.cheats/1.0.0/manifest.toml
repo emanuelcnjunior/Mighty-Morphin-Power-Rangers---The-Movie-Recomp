@@ -1,0 +1,576 @@
+format_version = 1
+id = "mmpr.cheats"
+version = "1.0.0"
+name = "Power Rangers Cheats"
+description = "Cheats para a versão USA"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "mightymorphinpowerrangersthemovie-usa"
+rom_sha256 = "c706b70097c679f6f0ced6f77a30620807d0b2555fc3c683c0ec2fc791176039"
+
+[[feature]]
+id = "cheat0"
+name = "Energia infinita (P1)"
+description = "Infinite Energy P1 (7E062805)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat0"
+id = "mmpr.cheat0"
+
+[[plugin]]
+feature = "cheat0"
+id = "mmpr.ram-00628"
+
+[[feature]]
+id = "cheat1"
+name = "Invencibilidade (P1)"
+description = "Invincible P1 (7E1C2801)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat1"
+id = "mmpr.cheat1"
+
+[[feature]]
+id = "cheat2"
+name = "Poder infinito (P1)"
+description = "Infinite Power P1 (7E062A18)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat2"
+id = "mmpr.cheat2"
+
+[[plugin]]
+feature = "cheat2"
+id = "mmpr.ram-0062a"
+
+[[feature]]
+id = "cheat3"
+name = "Vidas infinitas (P1)"
+description = "Infinite Lives P1 (7E060A09)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat3"
+id = "mmpr.cheat3"
+
+[[feature]]
+id = "cheat4"
+name = "Modificar personagem (P1)"
+description = "Character Modifier P1 (7E19F200)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat4"
+id = "mmpr.cheat4"
+
+[[feature]]
+id = "cheat5"
+name = "Saúde infinita (P1, alternativa)"
+description = "Infinite Health P1 [Alternate Code] (1517-7E5A)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat5"
+id = "mmpr.cheat5"
+
+[[plugin]]
+feature = "cheat5"
+id = "mmpr.rom-1fe03d"
+
+[[feature]]
+id = "cheat6"
+name = "Tempo infinito (P1)"
+description = "Infinite Time P1 (DB07-535A)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat6"
+id = "mmpr.cheat6"
+
+[[plugin]]
+feature = "cheat6"
+id = "mmpr.rom-1fc139"
+
+[[feature]]
+id = "cheat7"
+name = "Começar com muita energia na primeira vida"
+description = "Start with a lot of energy [first life only] (DBA2-04AD)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat7"
+id = "mmpr.cheat7"
+
+[[plugin]]
+feature = "cheat7"
+id = "mmpr.rom-041db"
+
+[[feature]]
+id = "cheat8"
+name = "Começar com pouca energia na primeira vida"
+description = "Start with very little energy [first life only] (DFA2-04AD)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat8"
+id = "mmpr.cheat8"
+
+[[plugin]]
+feature = "cheat8"
+id = "mmpr.rom-041db"
+
+[[feature]]
+id = "cheat9"
+name = "Energia quase infinita"
+description = "Almost infinite life force (8B26-07A2)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat9"
+id = "mmpr.cheat9"
+
+[[plugin]]
+feature = "cheat9"
+id = "mmpr.rom-1d58f"
+
+[[feature]]
+id = "cheat10"
+name = "Pouca energia após a primeira vida"
+description = "Start with very little energy after first life (DF29-07DA)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat10"
+id = "mmpr.cheat10"
+
+[[plugin]]
+feature = "cheat10"
+id = "mmpr.rom-1d15c"
+
+[[feature]]
+id = "cheat11"
+name = "Mais energia após a primeira vida"
+description = "Start with more energy after first life (DB29-07DA)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat11"
+id = "mmpr.cheat11"
+
+[[plugin]]
+feature = "cheat11"
+id = "mmpr.rom-1d15c"
+
+[[feature]]
+id = "cheat12"
+name = "Começar com 9 continues"
+description = "Start with 9 continues (DBA8-0DDD)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat12"
+id = "mmpr.cheat12"
+
+[[plugin]]
+feature = "cheat12"
+id = "mmpr.rom-041b0"
+
+[[feature]]
+id = "cheat13"
+name = "Sem continues"
+description = "No continues (DDA8-0DDD)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat13"
+id = "mmpr.cheat13"
+
+[[plugin]]
+feature = "cheat13"
+id = "mmpr.rom-041b0"
+
+[[feature]]
+id = "cheat14"
+name = "Começar com pontuação alta"
+description = "Start with mega-points (D7AA-0DDD)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat14"
+id = "mmpr.cheat14"
+
+[[feature]]
+id = "cheat15"
+name = "Começar com 9 vidas"
+description = "Start with 9 lives (DB6E-0D6D)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat15"
+id = "mmpr.cheat15"
+
+[[plugin]]
+feature = "cheat15"
+id = "mmpr.rom-001f2"
+
+[[feature]]
+id = "cheat16"
+name = "Começar com 5 vidas"
+description = "Start with 5 lives (D96E-0D6D)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat16"
+id = "mmpr.cheat16"
+
+[[plugin]]
+feature = "cheat16"
+id = "mmpr.rom-001f2"
+
+[[feature]]
+id = "cheat17"
+name = "Começar com 1 vida"
+description = "Start with 1 life (DF6E-0D6D)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat17"
+id = "mmpr.cheat17"
+
+[[plugin]]
+feature = "cheat17"
+id = "mmpr.rom-001f2"
+
+[[feature]]
+id = "cheat18"
+name = "Continues infinitos (1 jogador)"
+description = "Infinite continues in 1 player mode (C2E0-DF0A)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat18"
+id = "mmpr.cheat18"
+
+[[feature]]
+id = "cheat19"
+name = "Continues infinitos (2 jogadores)"
+description = "Infinite continues in 2 player mode (C2B1-AFAA)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat19"
+id = "mmpr.cheat19"
+
+[[feature]]
+id = "cheat20"
+name = "Caixa grande de poder enche a barra"
+description = "Large main power up box gives max power (F620-0FA2)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat20"
+id = "mmpr.cheat20"
+
+[[feature]]
+id = "cheat21"
+name = "Perder poder mais devagar após a transformação"
+description = "Main collectable power doesn’t go down after ranger powerup as fast (3C8D-6D67+3CA4-64DA)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat21"
+id = "mmpr.cheat21"
+
+[[plugin]]
+feature = "cheat21"
+id = "mmpr.rom-03e02"
+
+[[plugin]]
+feature = "cheat21"
+id = "mmpr.rom-1c228"
+
+[[feature]]
+id = "cheat22"
+name = "Vidas infinitas"
+description = "Infinite Lives (C229-0D6A)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat22"
+id = "mmpr.cheat22"
+
+[[feature]]
+id = "cheat23"
+name = "Energia infinita"
+description = "Infinite Energy (C226-07A2)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat23"
+id = "mmpr.cheat23"
+
+[[plugin]]
+feature = "cheat23"
+id = "mmpr.rom-1d58f"
+
+[[feature]]
+id = "cheat24"
+name = "Invencibilidade"
+description = "Invincibility (6286-D46A)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat24"
+id = "mmpr.cheat24"
+
+[[feature]]
+id = "cheat25"
+name = "Derrotar com um golpe"
+description = "One Hit Kill (6D27-AD6A)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat25"
+id = "mmpr.cheat25"
+
+[[feature]]
+id = "cheat26"
+name = "Invencibilidade na fase de snowboard"
+description = "Invincibility Snowboard Level (1D25-0462)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat26"
+id = "mmpr.cheat26"
+
+[[feature]]
+id = "cheat27"
+name = "Proteção contra pisões"
+description = "Can't Get Stomp (1D6E-04D2)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat27"
+id = "mmpr.cheat27"
+
+[[feature]]
+id = "cheat28"
+name = "Tempo infinito na fuga"
+description = "Infinite Time Escape (C234-6FD4)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat28"
+id = "mmpr.cheat28"
+
+[[feature]]
+id = "cheat29"
+name = "Resgate rápido"
+description = "Get Rescue Quickly (403B-0404)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat29"
+id = "mmpr.cheat29"
+
+[[feature]]
+id = "cheat30"
+name = "Ativar modo de teste"
+description = "Enable TEST MODE (7E000206)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat30"
+id = "mmpr.cheat30"
+
+[[feature]]
+id = "cheat31"
+name = "Acertar inimigos de qualquer lugar"
+description = "Hit Anywhere (402C-6FDA+4022-670A)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat31"
+id = "mmpr.cheat31"
+
+[[feature]]
+id = "cheat32"
+name = "Invencibilidade alternativa"
+description = "Alternative Invincibility (1D8D-DFAA)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat32"
+id = "mmpr.cheat32"
+
+[[feature]]
+id = "cheat33"
+name = "Coletar itens de qualquer lugar"
+description = "Collect Items Anywhere (4028-DF62+6D28-D702)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat33"
+id = "mmpr.cheat33"
+
+[[feature]]
+id = "cheat34"
+name = "Poder dura mais após a transformação"
+description = "Main Collectable Power Doesn't Go Down After Ranger Power-Up As Fast (3C8D-6D67+3CA4-64DA)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat34"
+id = "mmpr.cheat34"
+
+[[plugin]]
+feature = "cheat34"
+id = "mmpr.rom-03e02"
+
+[[plugin]]
+feature = "cheat34"
+id = "mmpr.rom-1c228"
+
+[[feature]]
+id = "cheat35"
+name = "Saúde infinita (P1)"
+description = "Player 1 Infinite Health (7E062805)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat35"
+id = "mmpr.cheat35"
+
+[[plugin]]
+feature = "cheat35"
+id = "mmpr.ram-00628"
+
+[[feature]]
+id = "cheat36"
+name = "Poder máximo infinito (P1)"
+description = "Player 1 Infinite Maximum Power (7E062A18)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat36"
+id = "mmpr.cheat36"
+
+[[plugin]]
+feature = "cheat36"
+id = "mmpr.ram-0062a"
+
+[[feature]]
+id = "cheat37"
+name = "Saúde infinita (P2)"
+description = "Player 2 Infinite Health (7E062C05)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat37"
+id = "mmpr.cheat37"
+
+[[feature]]
+id = "cheat38"
+name = "Poder máximo infinito (P2)"
+description = "Player 2 Infinite Maximum Power (7E062E18)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat38"
+id = "mmpr.cheat38"
+
+[[feature]]
+id = "cheat39"
+name = "Saúde infinita"
+description = "Infinite Health (1517-7E5A)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat39"
+id = "mmpr.cheat39"
+
+[[plugin]]
+feature = "cheat39"
+id = "mmpr.rom-1fe03d"
+
+[[feature]]
+id = "cheat40"
+name = "Tempo infinito"
+description = "Infinite Time (DB07-535A)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat40"
+id = "mmpr.cheat40"
+
+[[plugin]]
+feature = "cheat40"
+id = "mmpr.rom-1fc139"
+
+[[feature]]
+id = "cheat41"
+name = "Energia Z"
+description = "Z Energy (7E1A2271)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat41"
+id = "mmpr.cheat41"
+
+[[feature]]
+id = "cheat42"
+name = "Energia E"
+description = "E Energy (7E9A2601)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "cheat42"
+id = "mmpr.cheat42"

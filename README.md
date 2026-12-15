@@ -51,6 +51,41 @@ O jogo abre em tela cheia. Use o launcher para configurar os controles e **F10**
 
 📖 **[Guia completo da distribuição Windows](installer/README.md)**
 
+### Cheats na versão de desenvolvimento
+
+Abra o executável do jogo diretamente para ver o launcher integrado. Antes de jogar, entre em **Mods → Cheats** e marque as opções desejadas. Os 43 cheats começam desligados. A busca aceita nomes em português, nomes originais em inglês e códigos.
+
+| Para jogar com | Selecione |
+|---|---|
+| Vidas ilimitadas | **Vidas infinitas** |
+| Continues ilimitados no modo solo | **Continues infinitos (1 jogador)** |
+| Continues ilimitados no cooperativo | **Continues infinitos (2 jogadores)** |
+
+Inicie uma nova sessão para aplicar a seleção. Se dois códigos alterarem o mesmo endereço, o último selecionado desativa o anterior. Para voltar ao jogo normal, desmarque os cheats e inicie outra sessão.
+
+### Controlar chefes com P1 ou P2 (experimental)
+
+Abra **Mods → Personagens**, escolha uma das opções e inicie uma partida de **um jogador**. Ambas começam desligadas. A seleção de uma desativa a outra.
+
+- **P1 controla chefes com R** — Segure **R** do SNES para comandar o chefe. Enquanto isso, o Ranger fica sem comandos e pode levar dano. Solte **R** para voltar ao Ranger e deixar o chefe com a IA.
+- **P2 controla chefes** — P1 continua com o Ranger. P2 assume o chefe automaticamente. Evite **Start** no segundo controle, pois ele pode iniciar o cooperativo normal.
+
+Espere terminar a entrada do chefe. Use o direcional para mover os chefes móveis e aguarde a conclusão de cada ataque antes de iniciar o próximo.
+
+| Fase | Chefe | Comandos |
+|---|---|---|
+| 1 | Mirror Maniac | Esquerda e direita para andar, Y para o especial, B para saltar |
+| 2 | Cannon Top | Y, B, X e A para escolher o ataque |
+| 3 | Skelerena | Esquerda e direita para mover a prancha, Y, B, X e A para escolher o ataque |
+| 4 | Magnet Brain | Esquerda e direita para andar, Y e B para atacar |
+| 5 | Silver Horns | Esquerda e direita para andar, Y e B para atacar |
+| 6 | Main Frame / Meta Brain | Y, B, X e A para escolher o ataque |
+| 7 | Ivan Ooze | Esquerda e direita para andar, Y e B para atacar |
+
+Também é possível controlar o minichefe voador da área das lojas na primeira fase. Use o direcional para voar, Y para investir e disparar e B para trocar de plano.
+
+Para avançar na campanha, ainda é preciso vencer com o Ranger.
+
 ### Pelo RecompLauncher
 
 A distribuição pública da v0.2.1 é exclusivamente
@@ -221,6 +256,10 @@ A análise nativa inicial gerou 24 variantes AOT exatas a partir de quatro raíz
 Os próximos passos incluem ampliar a validação determinística, investigar o atalho Select no DS4, testar Easy Setup dentro do RecompLauncher e melhorar a distribuição para outras plataformas. Modo portátil, importação de ROM em ZIP e conquistas estão entre as melhorias documentadas.
 
 </details>
+
+### Atualizar os cheats
+
+Edite o catálogo original em `config/mmpr-usa.cht` e os nomes em `config/mmpr-pt.ini`. Execute `python3 tools/generate_cheats.py` para atualizar o manifesto e o código nativo. No Linux com os submódulos inicializados, execute `python3 tests/check_cheats.py` para testar a integração sem ROM.
 
 ## 🤝 Créditos e licença
 

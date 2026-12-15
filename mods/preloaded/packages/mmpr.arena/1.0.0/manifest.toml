@@ -1,0 +1,41 @@
+format_version = 1
+id = "mmpr.arena"
+version = "1.0.0"
+name = "Arena local"
+description = "Mirror Maniac, Cannon Top, Skelerena, Magnet Brain, Silver Horns, Main Frame / Meta Brain, Ivan Ooze e o minichefe voador da fase 1."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "mightymorphinpowerrangersthemovie-usa"
+rom_sha256 = "c706b70097c679f6f0ced6f77a30620807d0b2555fc3c683c0ec2fc791176039"
+
+[[feature]]
+id = "boss_p2"
+name = "P2 controla chefes (experimental)"
+description = "Inicie no modo solo. Após a entrada do chefe, use o controle 2. Use o direcional, Y e B. Skelerena e os chefes fixos também usam X e A. Não aperte Start no controle 2."
+group = "Personagens"
+default_enabled = false
+
+[[plugin]]
+feature = "boss_p2"
+id = "mmpr.arena.boss_p2"
+
+[[plugin]]
+feature = "boss_p2"
+id = "mmpr.arena.controller"
+
+[[feature]]
+id = "boss_p1"
+name = "P1 controla chefes com R (experimental)"
+description = "No modo solo, segure R para controlar o chefe. Solte para voltar ao Ranger. Use o direcional, Y e B. Skelerena e os chefes fixos também usam X e A."
+group = "Personagens"
+default_enabled = false
+
+[[plugin]]
+feature = "boss_p1"
+id = "mmpr.arena.boss_p1"
+
+[[plugin]]
+feature = "boss_p1"
+id = "mmpr.arena.controller"
