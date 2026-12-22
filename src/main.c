@@ -28,6 +28,9 @@
 #include "host_main.h"
 #include "game_rtl.h"
 #include "game_paths.h"
+#include "presentation.h"
+#include "common_rtl.h"
+#include "snes/ppu.h"
 #include <string.h>
 #include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
 
@@ -35,6 +38,7 @@
 #define SDL_MAIN_HANDLED 1
 #endif
 #include "desktop/sdl_compat.h"
+#include "desktop/config.h"
 #ifdef __ANDROID__
 /* SDLActivity loads libmain.so and dlsyms its SDL_main. */
 #define main SDL_main
@@ -43,6 +47,19 @@
 #ifndef SNES_GAME_VERSION
 #define SNES_GAME_VERSION "dev"
 #endif
+
+static void PrepareFrame(int dw, int dh, int *width, int *height) {
+    (void)dw; (void)dh;
+    *width = GameFieldWidth(g_ram, g_config.widescreen && !g_config.ignore_aspect_ratio);
+    *height = 224;
+}
+
+static int DrawMenu(uint8_t *dst, size_t pitch, const uint8_t *field,
+                    int width, int height, double alpha) {
+    (void)alpha;
+    return width == 256 && height == 224 && g_ppu &&
+           GameTranslateMenu(dst, pitch, field, g_ram[2] | (g_ram[3] << 8), g_ppu->vram);
+}
 
 static const SnesDesktopHostGame kGameHost = {
     .display_name        = "Mighty Morphin Power Rangers The Movie",
@@ -55,6 +72,9 @@ static const SnesDesktopHostGame kGameHost = {
     .build_version       = SNES_GAME_VERSION,
     .game_info           = &kGameInfo,
     .num_players         = 2,
+    .native_widescreen   = 1,
+    .prepare_frame       = PrepareFrame,
+    .draw_frame          = DrawMenu,
     .graphics_profile    = 1,
     .display_aspect_supported = 1,
     .in_game_launcher    = 1,

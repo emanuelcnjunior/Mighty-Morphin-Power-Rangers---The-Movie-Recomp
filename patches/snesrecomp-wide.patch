@@ -1,0 +1,102 @@
+diff --git a/runner/src/desktop/graphics_menu.c b/runner/src/desktop/graphics_menu.c
+index c3f1750..a57667d 100644
+--- a/runner/src/desktop/graphics_menu.c
++++ b/runner/src/desktop/graphics_menu.c
+@@ -28,3 +28,3 @@ static void change(int dir) {
+     case 3:g_config.graphics_integer=!g_config.graphics_integer;break;
+-    case 4:g_config.display_aspect=(g_config.display_aspect+3+dir)%3;break;
++    case 4:g_config.widescreen=false;g_config.display_aspect=(g_config.display_aspect+3+dir)%3;break;
+     case 5:g_config.vsync=(g_config.vsync+3+dir)%3;break;
+@@ -34,3 +34,13 @@ static void change(int dir) {
+     case 9:g_config.hd_diagnostics=!g_config.hd_diagnostics;break;
+-    case 10:g_config.ignore_aspect_ratio=!g_config.ignore_aspect_ratio;break;
++    case 10:
++      g_config.ignore_aspect_ratio=!g_config.ignore_aspect_ratio;
++      if(g_config.ignore_aspect_ratio)g_config.widescreen=false;
++      break;
++    case 11:
++      g_config.widescreen=!g_config.widescreen;
++      if(g_config.widescreen) {
++        g_config.ignore_aspect_ratio=false;
++        g_config.display_aspect=kSnesDisplayAspect_Crt4x3;
++      }
++      break;
+   }
+@@ -41,4 +51,4 @@ void GraphicsMenu_Key(int key,int repeat) {
+   if(key==(int)SDLK_ESCAPE || key==(int)SDLK_F10){GraphicsMenu_Close();return;}
+-  if(key==(int)SDLK_UP)row=(row+10)%11;
+-  if(key==(int)SDLK_DOWN)row=(row+1)%11;
++  if(key==(int)SDLK_UP)row=(row+11)%12;
++  if(key==(int)SDLK_DOWN)row=(row+1)%12;
+   if(key==(int)SDLK_LEFT)change(-1);
+@@ -49,4 +59,4 @@ void GraphicsMenu_Pad(unsigned inputs) {
+   if(pressed&1u){GraphicsMenu_Close();return;}
+-  if(pressed&(1u<<4))row=(row+10)%11;
+-  if(pressed&(1u<<5))row=(row+1)%11;
++  if(pressed&(1u<<4))row=(row+11)%12;
++  if(pressed&(1u<<5))row=(row+1)%12;
+   if(pressed&(1u<<6))change(-1);
+@@ -56,8 +66,8 @@ int GraphicsMenu_Image(const unsigned **pixels,int *width,int *height) {
+   if(!open)return 0;
+-  static const char *labels[]={"MODO / MODE","FILTRO / FILTER","SAIDA / OUTPUT","ESCALA / SCALING","PROPORCAO / ASPECT","VSYNC","TELA / SCREEN","PACOTE / HD PACK","RECARREGAR / RELOAD","DIAGNOSTICO / IDS","WIDE FILL / PREENCHER"};
+-  static const char *modes[]={"ORIGINAL","HD (GPU UPSCALE)"};
+-  static const char *filters[]={"NITIDO / SHARP","SCALE2X","NEAREST"};
++  static const char *labels[]={"MODO","FILTRO","SAIDA","ESCALA","PROPORCAO","VSYNC","TELA","PACOTE HD","RECARREGAR","DIAGNOSTICO","PREENCHER TELA","16:9 EXPERIMENTAL"};
++  static const char *modes[]={"ORIGINAL","HD (GPU)"};
++  static const char *filters[]={"NITIDO","SCALE2X","VIZINHO MAIS PROXIMO"};
+   for(int i=0;i<512*448;i++)panel[i]=0xff101622;
+-  snes_ovl_draw_text(panel,512,448,16,12,"GRAFICOS / GRAPHICS",0xffffd24d,2);
+-  for(int i=0;i<11;i++) {
++  snes_ovl_draw_text(panel,512,448,16,12,"GRAFICOS",0xffffd24d,2);
++  for(int i=0;i<12;i++) {
+     int y=47+i*27;char value[64];
+@@ -67,10 +77,11 @@ int GraphicsMenu_Image(const unsigned **pixels,int *width,int *height) {
+       case 2:if(g_config.window_width)snprintf(value,sizeof(value),"%d X %d",g_config.window_width,g_config.window_height);else snprintf(value,sizeof(value),"AUTO / JANELA");break;
+-      case 3:snprintf(value,sizeof(value),"%s",g_config.graphics_integer?"INTEIRA / INTEGER":"AJUSTAR / FIT");break;
++      case 3:snprintf(value,sizeof(value),"%s",g_config.graphics_integer?"INTEIRA":"AJUSTAR");break;
+       case 4:snprintf(value,sizeof(value),"%s",SnesDisplayAspect_Name(g_config.display_aspect));break;
+-      case 5:snprintf(value,sizeof(value),"%s",g_config.vsync==0?"OFF":g_config.vsync==1?"ON":"ADAPTIVE");break;
+-      case 6:snprintf(value,sizeof(value),"%s",g_config.fullscreen?"TELA CHEIA / FULL":"JANELA / WINDOW");break;
+-      case 7:snprintf(value,sizeof(value),"%s",g_config.hdpack_enabled?"ON (HD ONLY)":"OFF / ORIGINAL");break;
+-      case 8:snprintf(value,sizeof(value),"ENTER / PAD A");break;
+-      case 10:snprintf(value,sizeof(value),"%s",g_config.ignore_aspect_ratio?"ON 16:9 / CHEIO":"OFF 4:3 / SEM DISTORCAO");break;
+-      default:snprintf(value,sizeof(value),"%s",g_config.hd_diagnostics?"ON":"OFF");break;
++      case 5:snprintf(value,sizeof(value),"%s",g_config.vsync==0?"DESLIGADO":g_config.vsync==1?"LIGADO":"ADAPTATIVO");break;
++      case 6:snprintf(value,sizeof(value),"%s",g_config.fullscreen?"TELA CHEIA":"JANELA");break;
++      case 7:snprintf(value,sizeof(value),"%s",g_config.hdpack_enabled?"LIGADO (SO HD)":"DESLIGADO");break;
++      case 8:snprintf(value,sizeof(value),"ENTER / A");break;
++      case 11:snprintf(value,sizeof(value),"%s",g_config.widescreen?"FASE 1":"DESLIGADO");break;
++      case 10:snprintf(value,sizeof(value),"%s",g_config.ignore_aspect_ratio?"LIGADO":"DESLIGADO");break;
++      default:snprintf(value,sizeof(value),"%s",g_config.hd_diagnostics?"LIGADO":"DESLIGADO");break;
+     }
+diff --git a/runner/src/desktop/host_main.c b/runner/src/desktop/host_main.c
+index 46bcaed..9cab534 100644
+--- a/runner/src/desktop/host_main.c
++++ b/runner/src/desktop/host_main.c
+@@ -3062,2 +3062,4 @@ static void LauncherCommit(const RecompLauncherCSettings *ls, const char *config
+   g_config.ignore_aspect_ratio = ls->ignore_aspect != 0;
++  if (g_config.ignore_aspect_ratio && game->native_widescreen)
++    g_config.widescreen = false;
+   g_config.linear_filtering    = ls->linear_filter != 0;
+@@ -3103,3 +3105,3 @@ static void LauncherCommit(const RecompLauncherCSettings *ls, const char *config
+     snprintf(g_config.renderer,sizeof(g_config.renderer),"opengl");
+-    g_config.linear_filtering=false;g_config.widescreen=false;
++    g_config.linear_filtering=false;if(!game->native_widescreen)g_config.widescreen=false;
+   } else {
+@@ -3473,3 +3475,3 @@ int snesrecomp_desktop_main(const SnesDesktopHostGame *game, int argc, char **ar
+   if (game->after_config) game->after_config();
+-  if(game->graphics_profile) {g_config.output_method=kOutputMethod_OpenGL;snprintf(g_config.renderer,sizeof(g_config.renderer),"opengl");g_config.linear_filtering=false;g_config.widescreen=false;}
++  if(game->graphics_profile) {g_config.output_method=kOutputMethod_OpenGL;snprintf(g_config.renderer,sizeof(g_config.renderer),"opengl");g_config.linear_filtering=false;if(!game->native_widescreen)g_config.widescreen=false;}
+   ApplyVolume();
+diff --git a/runner/src/desktop/mmx_config.c b/runner/src/desktop/mmx_config.c
+index 102a9f1..c38e268 100644
+--- a/runner/src/desktop/mmx_config.c
++++ b/runner/src/desktop/mmx_config.c
+@@ -996,2 +996,3 @@ void WriteConfigFile(const char *filename) {
+     { "Graphics", "Widescreen" },
++    { "Graphics", "IgnoreAspectRatio" },
+     { "Sound",    "EnableAudio" },
+@@ -1052,2 +1053,3 @@ void WriteConfigFile(const char *filename) {
+   CfgSet(kvs, N, "Graphics", "Shader", "%s", g_config.shader ? g_config.shader : "");
++  CfgSet(kvs, N, "Graphics", "IgnoreAspectRatio", "%d", g_config.ignore_aspect_ratio ? 1 : 0);
+   CfgSet(kvs, N, "Graphics", "Widescreen", "%d", g_config.widescreen ? 1 : 0);

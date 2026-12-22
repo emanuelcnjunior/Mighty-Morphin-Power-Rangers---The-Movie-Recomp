@@ -1,0 +1,143 @@
+diff --git a/runner/src/snes_savestate_menu.c b/runner/src/snes_savestate_menu.c
+index 316e306..880a83d 100644
+--- a/runner/src/snes_savestate_menu.c
++++ b/runner/src/snes_savestate_menu.c
+@@ -13,7 +13,7 @@
+  * chunk inside the savestate. The RTLS blob is versioned and shared with
+  * netplay and rollback; growing it to carry a picture would put a cosmetic
+  * feature in the path of state compatibility. A missing or stale sidecar
+- * costs a grey "NEW" tile and nothing else.
++ * costs a grey "NOVO" tile and nothing else.
+  */
+ 
+ /* localtime_r is POSIX, not C11: a strict -std=c11 translation unit does not
+@@ -261,7 +261,7 @@ static void format_slot_status(int slot, char *out, size_t cap)
+     struct tm tmv;
+     if (!out || cap == 0) return;
+     if (!slot_mtime(slot, &mt)) {
+-        snprintf(out, cap, "NEW SLOT");
++        snprintf(out, cap, "VAZIO");
+         return;
+     }
+ #ifdef _WIN32
+@@ -283,7 +283,7 @@ static void rasterize_panel(void)
+         s_panel[i] = 0xFF0F1118u;
+ 
+     fill_rect(s_panel, 0, 0, SSM_W, 40, 0xFF171B25u);
+-    draw_text(s_panel, 20, 12, "SAVE STATES", 0xFFFFD24Du, 2);
++    draw_text(s_panel, 20, 12, "PARTIDAS SALVAS", 0xFFFFD24Du, 2);
+     draw_text(s_panel, 384, 16, "SELECT+R MENU", 0xFFB8BDC8u, 1);
+ 
+     if (!s_thumbs_scanned)
+@@ -309,8 +309,8 @@ static void rasterize_panel(void)
+         stroke_rect(s_panel, SSM_ROWS_X, y, SSM_ROWS_W, SSM_ROW_H,
+                     sel ? 0xFFFFD24Du : 0xFF303746u);
+ 
+-        if (i == SNES_SAVESTATE_QUICK_SLOT) snprintf(buf, sizeof(buf), "QUICK");
+-        else snprintf(buf, sizeof(buf), "SLOT %02d", i + 1);
++        if (i == SNES_SAVESTATE_QUICK_SLOT) snprintf(buf, sizeof(buf), "RAPIDO");
++        else snprintf(buf, sizeof(buf), "ESPACO %02d", i + 1);
+         draw_text(s_panel, SSM_ROWS_X + 12, y + 14, buf, fg, 1);
+ 
+         if (s_have_thumb[i]) {
+@@ -325,10 +325,10 @@ static void rasterize_panel(void)
+                         SSM_TILE_W, SSM_TILE_H, 0xFF3A4352u);
+             /* An occupied slot with no sidecar is a state saved before
+              * thumbnails existed, or one whose sidecar was deleted. Say
+-             * which, rather than showing "NEW" over a slot that would
++             * which, rather than showing "NOVO" over a slot that would
+              * overwrite something. */
+             draw_text(s_panel, SSM_ROWS_X + 122, y + 46,
+-                      slot_exists(i) ? "SAVED" : "NEW",
++                      slot_exists(i) ? "SALVO" : "NOVO",
+                       slot_exists(i) ? 0xFF9AA3B2u : 0xFF707887u, 1);
+         }
+ 
+@@ -336,21 +336,21 @@ static void rasterize_panel(void)
+         draw_text(s_panel, SSM_ROWS_X + 222, y + 42, buf, sub, 1);
+         if (sel)
+             draw_text(s_panel, SSM_ROWS_X + SSM_ROWS_W - 72, y + 84,
+-                      "SELECT", 0xFFFFD24Du, 1);
++                      "ATUAL", 0xFFFFD24Du, 1);
+     }
+ 
+     fill_rect(s_panel, 0, 388, SSM_W, SSM_H - 388, 0xFF171B25u);
+     draw_snes_button(s_panel, 20, 398, 'A', 0xFF6BE06Bu);
+-    draw_text(s_panel, 44, 402, "LOAD", 0xFFE2E5EBu, 1);
++    draw_text(s_panel, 44, 402, "CARREGAR", 0xFFE2E5EBu, 1);
+     draw_snes_button(s_panel, 116, 398, 'X', 0xFF5FA8FFu);
+-    draw_text(s_panel, 140, 402, "SAVE", 0xFFE2E5EBu, 1);
++    draw_text(s_panel, 140, 402, "SALVAR", 0xFFE2E5EBu, 1);
+     draw_snes_button(s_panel, 212, 398, 'B', 0xFFFF6B6Bu);
+-    draw_text(s_panel, 236, 402, "BACK", 0xFFE2E5EBu, 1);
+-    draw_text(s_panel, 316, 402, "UP DOWN SLOT", 0xFF7F8796u, 1);
++    draw_text(s_panel, 236, 402, "VOLTAR", 0xFFE2E5EBu, 1);
++    draw_text(s_panel, 316, 402, "CIMA E BAIXO PARA MOVER", 0xFF7F8796u, 1);
+     if (s_mirror)
+         draw_text(s_panel, 20, 422, "NETPLAY: THE HOST CONTROLS THIS MENU", 0xFFB8BDC8u, 1);
+     else
+-        draw_text(s_panel, 20, 422, "KEYS: ARROWS SLOT  X LOAD  S SAVE  ESC BACK  Q QUICK",
++        draw_text(s_panel, 20, 422, "SETAS MOVER  X CARREGAR  S SALVAR  ESC VOLTAR  Q RAPIDO",
+                   0xFFB8BDC8u, 1);
+     if (s_status[0])
+         draw_text(s_panel, 20, 436, s_status, 0xFFFFD24Du, 1);
+@@ -423,7 +423,7 @@ static void menu_submit(int save)
+         /* Every peer saves or loads in step; netplay reports the result. */
+         if (!snes_netplay_is_host() || !snes_netplay_menu_ready()) return;
+         if (!save && !slot_exists(s_selected)) {
+-            set_status("SLOT %02d IS EMPTY", s_selected);
++            set_status("ESPACO %02d VAZIO", s_selected);
+             return;
+         }
+         if (save ? snes_netplay_menu_save(s_selected) : snes_netplay_menu_load(s_selected))
+@@ -440,42 +440,42 @@ static void menu_submit(int save)
+         if (s_selected != SNES_SAVESTATE_QUICK_SLOT && slot_exists(s_selected) &&
+             s_confirm_slot != s_selected) {
+             s_confirm_slot = s_selected;
+-            set_status("OVERWRITE SLOT %02d? PRESS X AGAIN", s_selected);
++            set_status("SUBSTITUIR O ESPACO %02d? APERTE X DE NOVO", s_selected);
+             return;
+         }
+         s_confirm_slot = -1;
+ #endif
+         if (!write_slot(s_selected)) {
+-            set_local_status("SAVE FAILED: SLOT %02d", "QUICK SAVE FAILED");
++            set_local_status("ERRO AO SALVAR NO ESPACO %02d", "ERRO AO SALVAR RAPIDAMENTE");
+             return;
+         }
+         /* Deliberately stays open after a save, where psxrecomp closes.
+          * The freshly written thumbnail appearing in the row is the only
+          * direct evidence a player gets that the state was actually
+          * written, and this port had no save-state UI at all before now. */
+-        set_local_status("SAVED SLOT %02d", "QUICK STATE SAVED");
++        set_local_status("PARTIDA SALVA NO ESPACO %02d", "PARTIDA RAPIDA SALVA");
+         /* Also a host toast: the in-menu status above is only visible while
+          * the menu is, and a player who saves and immediately closes would
+          * otherwise get no confirmation that anything was written. */
+-        if (s_selected == SNES_SAVESTATE_QUICK_SLOT) snes_osd_push("Quick state saved", 0);
++        if (s_selected == SNES_SAVESTATE_QUICK_SLOT) snes_osd_push("Partida rapida salva", 0);
+         else snes_osd_push_slot_saved(s_selected);
+         return;
+     }
+     s_confirm_slot = -1;
+     if (!slot_exists(s_selected)) {
+-        set_local_status("SLOT %02d IS EMPTY", "QUICK SLOT IS EMPTY");
+-        if (s_selected == SNES_SAVESTATE_QUICK_SLOT) snes_osd_push("Quick slot is empty", 0);
++        set_local_status("ESPACO %02d VAZIO", "ESPACO RAPIDO VAZIO");
++        if (s_selected == SNES_SAVESTATE_QUICK_SLOT) snes_osd_push("Espaco rapido vazio", 0);
+         else snes_osd_push_slot_empty(s_selected);
+         return;
+     }
+     if (!RtlLoadSnapshot(path)) {
+-        set_local_status("LOAD FAILED: SLOT %02d", "QUICK LOAD FAILED");
++        set_local_status("ERRO AO CARREGAR O ESPACO %02d", "ERRO AO CARREGAR A PARTIDA RAPIDA");
+         return;
+     }
+     /* A load CLOSES the menu, so set_status() here would draw one frame of a
+      * panel that is already gone. The toast outlives the menu, which is why
+      * the load path needs it more than the save path does. */
+-    if (s_selected == SNES_SAVESTATE_QUICK_SLOT) snes_osd_push("Quick state loaded", 0);
++    if (s_selected == SNES_SAVESTATE_QUICK_SLOT) snes_osd_push("Partida rapida carregada", 0);
+     else snes_osd_push_slot_loaded(s_selected);
+     snes_savestate_menu_close();
+ }

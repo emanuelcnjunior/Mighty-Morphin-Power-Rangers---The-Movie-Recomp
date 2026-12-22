@@ -6,7 +6,7 @@
   "inputs": [
     {
       "id": "rom",
-      "label": "Your original USA SNES ROM (.sfc or .smc), without a copier header or patches.",
+      "label": "Sua ROM USA original de SNES (.sfc ou .smc), sem cabeçalho de copiador ou patches.",
       "formats": [
         {
           "type": "file",
@@ -26,7 +26,7 @@
       "--import-rom",
       "{input:rom}"
     ],
-    "label": "Verify and import your USA ROM",
+    "label": "Verificar e importar sua ROM USA",
     "timeout": 60
   },
   "start": {
@@ -76,16 +76,16 @@
     {
       "id": "vsync",
       "label": "V-Sync",
-      "help": "Synchronize presentation with your display to reduce tearing.",
+      "help": "Sincroniza a imagem com o monitor para reduzir cortes na tela.",
       "choices": [
         {
-          "label": "On",
+          "label": "Ligado",
           "set": {
             "Graphics/VSync": "1"
           }
         },
         {
-          "label": "Off",
+          "label": "Desligado",
           "set": {
             "Graphics/VSync": "0"
           }
@@ -97,16 +97,16 @@
     },
     {
       "id": "audio",
-      "label": "Audio",
+      "label": "Áudio",
       "choices": [
         {
-          "label": "On",
+          "label": "Ligado",
           "set": {
             "Sound/EnableAudio": "1"
           }
         },
         {
-          "label": "Off",
+          "label": "Desligado",
           "set": {
             "Sound/EnableAudio": "0"
           }

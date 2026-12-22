@@ -61,6 +61,7 @@ add_executable(MightyMorphinPowerRangersTheMovieSNESRecomp
     src/arena.c
     src/game_save.c
     src/game_paths.c
+    src/presentation.c
     src/gen_stubs.c
 )
 
@@ -79,14 +80,10 @@ target_compile_definitions(MightyMorphinPowerRangersTheMovieSNESRecomp PRIVATE
 # the release workflow read the same file. A revision bump is one edit there.
 snesrecomp_rom_identity(MightyMorphinPowerRangersTheMovieSNESRecomp ${CMAKE_SOURCE_DIR}/rom_identity.txt)
 
-# Generated recompiler output. Not committed: it is derived from a copyrighted
-# ROM, so every developer regenerates it locally from their own copy -- and a
-# release does not ship it either. With -DSNESRECOMP_SETUP_HOST=ON and an empty
-# src/gen/, this builds the SETUP HOST instead: the same executable minus the
-# recompiled code, whose only path is the launcher's Generate & rebuild wizard.
-# That is what release zips contain; the player's machine produces the
-# playable binary from their own ROM. Without the option an empty src/gen/ is
-# still a hard error (the framework owns the message).
+# Setup packs rebuild locally. Windows portable releases need generated code.
+if(POWER_RANGERS_RETAIL_WINDOWS AND SNESRECOMP_SETUP_HOST)
+    message(FATAL_ERROR "Retail Windows packages cannot use the setup host")
+endif()
 snesrecomp_target_generated_code(MightyMorphinPowerRangersTheMovieSNESRecomp ${CMAKE_SOURCE_DIR}/src/gen)
 
 # The mod catalog. This names WHERE the packages are; the framework owns the
@@ -150,6 +147,16 @@ include(${RECOMP_UI_ROOT}/recomp_ui.cmake)
 recomp_target_launcher_ui(MightyMorphinPowerRangersTheMovieSNESRecomp CONSOLE snes
     BOXART "${CMAKE_SOURCE_DIR}/launcher_assets/img/boxart.tga"
     BRAND "${CMAKE_SOURCE_DIR}/launcher_assets/img/brand_mark.tga")
+
+# Keep the pinned launcher untouched and supply the title's dictionary.
+if(NOT RECOMP_UI_LANGUAGE OR RECOMP_UI_LANGUAGE STREQUAL "pt-BR")
+    set_source_files_properties("${RECOMP_UI_ROOT}/src/common/launcher_i18n.cpp"
+        PROPERTIES HEADER_FILE_ONLY TRUE)
+    target_sources(MightyMorphinPowerRangersTheMovieSNESRecomp PRIVATE src/launcher_ptbr.cpp)
+    if(MSVC)
+        set_source_files_properties(src/launcher_ptbr.cpp PROPERTIES COMPILE_OPTIONS "/utf-8")
+    endif()
+endif()
 
 # Generate & rebuild belongs only to source/setup-host builds. The retail
 # executable already contains recompiled code and imports a verified ROM; it

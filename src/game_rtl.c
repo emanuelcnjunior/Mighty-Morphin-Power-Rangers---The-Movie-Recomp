@@ -35,6 +35,8 @@
 #include "game_rtl.h"
 #include "game_save.h"
 #include "arena.h"
+#include "presentation.h"
+#include "common_rtl.h"
 
 #include "beam_frame_driver.h"
 #include "snes/ppu.h"
@@ -50,6 +52,7 @@ void GameRunOneFrame(void)
 
 void GameDrawPpuFrame(void)
 {
+    GameStreetMargins(g_ram, g_ppu);
     snes_beam_frame_driver_draw_ppu_frame();
 }
 

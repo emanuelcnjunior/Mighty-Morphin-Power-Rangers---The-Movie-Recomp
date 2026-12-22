@@ -54,6 +54,12 @@ O jogo abre em tela cheia. Use o launcher para configurar os controles e **F10**
 
 📖 **[Guia completo da distribuição Windows](installer/README.md)**
 
+### PT-BR e widescreen em desenvolvimento
+
+A versão em desenvolvimento traz textos em português no launcher, nos menus F10 e F11 e nas telas de título, opções e escolha do personagem. A tradução do jogo é parcial e preserva a ROM original.
+
+Use **F10 → 16:9 EXPERIMENTAL** para ampliar o cenário na primeira rua da fase 1. O modo vem desligado. **Preencher tela** estica a imagem e desativa a ampliação do cenário. Veja os [limites do protótipo](docs/widescreen.md).
+
 ### Cheats na versão de desenvolvimento
 
 Abra o executável do jogo diretamente para ver o launcher integrado. Antes de jogar, entre em **Mods → Cheats** e marque as opções desejadas. Os 43 cheats começam desligados. A busca aceita nomes em português, nomes originais em inglês e códigos.
@@ -237,7 +243,7 @@ git submodule update --init --recursive
 & 'C:\Program Files\Git\bin\bash.exe' tools/regen.sh --rom `
   'C:/caminho/Mighty Morphin Power Rangers - The Movie (USA).sfc'
 
-cmake -S . -B build -G 'Visual Studio 17 2022' -A x64
+cmake -S . -B build -G 'Visual Studio 17 2022' -A x64 -DPOWER_RANGERS_RETAIL_WINDOWS=ON -DSNESRECOMP_SETUP_HOST=OFF
 cmake --build build --config Release --parallel 4
 ```
 

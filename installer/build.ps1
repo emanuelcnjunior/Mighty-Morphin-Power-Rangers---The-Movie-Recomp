@@ -2,6 +2,7 @@
 param(
  [string]$BuildDir = 'build-installer',
  [string]$CrtDir = '',
+ [ValidateRange(0, 65535)][int]$DevNumber = 0,
  [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Stop'
@@ -10,6 +11,7 @@ Set-Location $root
 $build = [IO.Path]::GetFullPath((Join-Path $root $BuildDir))
 $version = (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'VERSION must contain a numeric x.y.z version.' }
+if ($DevNumber) { $version = "${version}-dev.$DevNumber" }
 $identity = @{}
 Get-Content (Join-Path $root 'rom_identity.txt') | ForEach-Object {
  if ($_ -match '^\s*([a-z_0-9]+)\s*=\s*([^#]+)') { $identity[$matches[1]] = $matches[2].Trim().Trim('"') }
@@ -92,17 +94,31 @@ $forbidden = Get-ChildItem $stage -File -Recurse | Where-Object {
  (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash -eq $identity['expected_sha256']
 }
 if ($forbidden) { throw 'Forbidden ROM, user data or development file in staging directory.' }
+# Exercise the staged retail entry point without importing any user files.
+$probe = Start-Process -FilePath (Join-Path $stage (Split-Path $exe -Leaf)) -WorkingDirectory $stage -ArgumentList '--validate-rom', 'LEIA-ME.txt' -PassThru
+if (!$probe.WaitForExit(15000)) { $probe.Kill(); throw 'Retail startup timed out.' }
+if ($probe.ExitCode -ne 2) { throw "Retail validation failed: $($probe.ExitCode)" }
 $manifest = Get-ChildItem $stage -File -Recurse | ForEach-Object {
  [ordered]@{ path=$_.FullName.Substring($stage.Length+1); bytes=$_.Length;
   sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash }
 }
 $manifest | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $stage 'manifest.json')
 $portable = Join-Path $root "dist/Power-Rangers-The-Movie-PC-v$version-Windows-x64.zip"
-Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $portable -Force
+$candidate = $stage + '.zip'
+try {
+ Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $candidate
+ Invoke-Native python @('installer/check_portable.py', $candidate)
+ Move-Item -LiteralPath $candidate -Destination $portable -Force
+}
+finally {
+ if (Test-Path -LiteralPath $candidate) { Remove-Item -LiteralPath $candidate -Force }
+}
 $sum = (Get-FileHash -LiteralPath $portable -Algorithm SHA256).Hash.ToLowerInvariant() +
  '  ' + (Split-Path $portable -Leaf)
 $sum | Set-Content -Encoding ASCII ($portable + '.sha256')
-$sum | Set-Content -Encoding ASCII (Join-Path $root 'dist/SHA256SUMS.txt')
+$sumFile = if ($DevNumber) { "SHA256SUMS-v$version.txt" } else { 'SHA256SUMS.txt' }
+$sumPath = Join-Path $root "dist/$sumFile"
+$sum | Set-Content -Encoding ASCII $sumPath
 Write-Output $portable
 Write-Output ($portable + '.sha256')
-Write-Output (Join-Path $root 'dist/SHA256SUMS.txt')
+Write-Output $sumPath

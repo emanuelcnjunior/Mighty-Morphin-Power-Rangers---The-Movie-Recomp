@@ -52,11 +52,22 @@ pixels e suporta pacotes externos; não inclui arte redesenhada do jogo.
 ## Gerar a distribuição ZIP
 
 Requer o ambiente de desenvolvimento do projeto, uma ROM local para gerar o
-código e Visual C++ x64. Inno Setup não é necessário.
+código, Python 3 no PATH e Visual C++ x64. Inno Setup não é necessário.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer/build.ps1
 ```
+
+Para testar uma prévia, passe `-DevNumber 2` ao mesmo script. O nome do ZIP
+recebe o sufixo `-dev.2` depois da versão de `VERSION`. As prévias usam a mesma
+entrada jogável e as mesmas DLLs da distribuição estável. A lista de hashes
+da prévia também leva a versão no nome, preservando `SHA256SUMS.txt` da estável.
+
+O script testa a inicialização com `--validate-rom LEIA-ME.txt` e exige o
+código de saída 2 para esse arquivo inválido. Antes de substituir o ZIP anterior,
+`installer/check_portable.py` procura as DLLs, os comandos de importação e
+validação, o marcador de setup e arquivos de ROM. Para conferir um ZIP existente,
+execute `python installer/check_portable.py caminho/do/pacote.zip`.
 
 O script cria um build separado `build-installer`, seleciona explicitamente a
 entrada retail e verifica dependências. O payload vem de uma lista de recursos

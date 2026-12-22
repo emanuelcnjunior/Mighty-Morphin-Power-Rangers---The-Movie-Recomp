@@ -1,0 +1,13 @@
+turbo on
+wait 900
+press start 2
+wait 89
+press start 2
+wait 89
+press b 2
+wait 447
+turbo off
+wait 2
+press right+y 180
+wait 10
+quit
