@@ -1,6 +1,6 @@
 # Distribuição Windows x64
 
-O ZIP `Power-Rangers-The-Movie-PC-v0.2.1-Windows-x64.zip` é a única distribuição
+O ZIP `Power-Rangers-The-Movie-PC-v0.2.2-Windows-x64.zip` é a única distribuição
 pública para Windows x64. O fluxo normal não gera nem publica instaladores
 `.exe`. Os arquivos antigos do Inno Setup permanecem no código-fonte somente
 para manutenção histórica.
@@ -12,7 +12,7 @@ O usuário não precisa instalar Python, Rust, CMake ou Visual Studio para jogar
 
 ## Extrair e jogar
 
-1. Baixe `Power-Rangers-The-Movie-PC-v0.2.1-Windows-x64.zip` na Release.
+1. Baixe `Power-Rangers-The-Movie-PC-v0.2.2-Windows-x64.zip` na Release.
 2. Extraia o ZIP para uma pasta gravável; não execute o jogo de dentro do arquivo.
 3. Abra `MightyMorphinPowerRangersTheMovieSNESRecomp.exe`.
 4. Selecione sua ROM **USA original**, sem cabeçalho de copiador e sem patches.
@@ -80,8 +80,8 @@ pack não é ligado ao executável retail.
 O fluxo normal gera somente:
 
 ```text
-dist/Power-Rangers-The-Movie-PC-v0.2.1-Windows-x64.zip
-dist/Power-Rangers-The-Movie-PC-v0.2.1-Windows-x64.zip.sha256
+dist/Power-Rangers-The-Movie-PC-v0.2.2-Windows-x64.zip
+dist/Power-Rangers-The-Movie-PC-v0.2.2-Windows-x64.zip.sha256
 dist/SHA256SUMS.txt
 ```
 

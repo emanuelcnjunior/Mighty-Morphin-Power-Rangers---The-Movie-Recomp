@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <img src="images/logo2.png" alt="Mighty Morphin Power Rangers: The Movie" width="600">
 
@@ -11,12 +11,12 @@ Save states, controles configuráveis e apresentação Original/HD no Windows.
 
 <p>
 <img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Windows x64">
-<img src="https://img.shields.io/badge/Versão-0.2.1-D62828?style=for-the-badge" alt="Versão 0.2.1">
+<img src="https://img.shields.io/badge/Versão-0.2.2-D62828?style=for-the-badge" alt="Versão 0.2.2">
 <img src="https://img.shields.io/badge/ROM-USA%20SNES-E8B343?style=for-the-badge" alt="Requer ROM USA SNES">
 <img src="https://img.shields.io/badge/Status-Em%20desenvolvimento-7657C5?style=for-the-badge" alt="Em desenvolvimento">
 </p>
 
-**[⬇ Downloads](https://github.com/emanuelcnjunior/Mighty-Morphin-Power-Rangers---The-Movie-Recomp/releases)** · **[🎮 Como jogar](#-como-jogar)** · **[👾 Chefes jogáveis](#chefes-jogáveis)** · **[⚡ Cheats](#cheats-na-versão-de-desenvolvimento)** · **[📸 Galeria](#-galeria)** · **[⌨ Controles](#-controles)** · **[🛠 Compilar](#-para-desenvolvedores)**
+**[⬇ Downloads](https://github.com/emanuelcnjunior/Mighty-Morphin-Power-Rangers---The-Movie-Recomp/releases)** · **[🎮 Como jogar](#-como-jogar)** · **[👾 Chefes jogáveis](#chefes-jogáveis)** · **[⚡ Cheats](#cheats)** · **[📸 Galeria](#-galeria)** · **[⌨ Controles](#-controles)** · **[🛠 Compilar](#-para-desenvolvedores)**
 
 <a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
@@ -29,8 +29,10 @@ Save states, controles configuráveis e apresentação Original/HD no Windows.
 
 > **Traga sua própria ROM.** É necessária uma cópia compatível da edição **USA de SNES**, sem cabeçalho de copiador e sem patches. O conteúdo é verificado por **SHA-256**. Nenhuma ROM ou pacote de texturas extraído do jogo acompanha o programa.
 
-> **Novidades na versão de desenvolvimento (`main`)**
-> Assuma o controle dos [7 chefes e do minichefe voador](#chefes-jogáveis) ou desafie um amigo em um duelo local. O launcher também oferece [43 cheats opcionais](#cheats-na-versão-de-desenvolvimento), incluindo vidas e continues infinitos. Esses recursos ainda não fazem parte do ZIP v0.2.1.
+> **Novidades na v0.2.2**
+> A v0.2.2 permite controlar [7 chefes e o minichefe voador](#chefes-jogáveis), desafiar um amigo em um duelo local e ativar [43 cheats opcionais](#cheats), incluindo vidas e continues infinitos.
+>
+> **A aba Mods está vazia?** Os ZIPs v0.2.1 e v0.2.2-dev.1 foram gerados antes da inclusão desses mods. Eles exigem um executável compilado com os plugins e os dois pacotes em `mods/preloaded/packages`. Copiar apenas a pasta de mods para uma dessas versões não basta.
 
 ## 🎮 Como jogar
 
@@ -39,7 +41,7 @@ Save states, controles configuráveis e apresentação Original/HD no Windows.
 Abra a página de **[Releases](https://github.com/emanuelcnjunior/Mighty-Morphin-Power-Rangers---The-Movie-Recomp/releases/latest)** e baixe o pacote portátil Windows x64:
 
 ```text
-Power-Rangers-The-Movie-PC-v0.2.1-Windows-x64.zip
+Power-Rangers-The-Movie-PC-v0.2.2-Windows-x64.zip
 ```
 
 O pacote para jogadores inclui o runtime necessário. **Você não precisa instalar Python, Rust, CMake ou Visual Studio para jogar.**
@@ -54,13 +56,13 @@ O jogo abre em tela cheia. Use o launcher para configurar os controles e **F10**
 
 📖 **[Guia completo da distribuição Windows](installer/README.md)**
 
-### PT-BR e widescreen em desenvolvimento
+### PT-BR e widescreen experimental
 
-A versão em desenvolvimento traz textos em português no launcher, nos menus F10 e F11 e nas telas de título, opções e escolha do personagem. A tradução do jogo é parcial e preserva a ROM original.
+A v0.2.2 traz textos em português no launcher, nos menus F10 e F11 e nas telas de título, opções e escolha do personagem. A tradução do jogo é parcial e preserva a ROM original.
 
 Use **F10 → 16:9 EXPERIMENTAL** para ampliar o cenário na primeira rua da fase 1. O modo vem desligado. **Preencher tela** estica a imagem e desativa a ampliação do cenário. Veja os [limites do protótipo](docs/widescreen.md).
 
-### Cheats na versão de desenvolvimento
+### Cheats
 
 Abra o executável do jogo diretamente para ver o launcher integrado. Antes de jogar, entre em **Mods → Cheats** e marque as opções desejadas. Os 43 cheats começam desligados. A busca aceita nomes em português, nomes originais em inglês e códigos.
 
@@ -107,8 +109,8 @@ Para avançar na campanha, vença a luta com o Ranger. Acompanhe o pedido para [
 
 ### Pelo RecompLauncher
 
-A distribuição pública da v0.2.1 é exclusivamente
-`Power-Rangers-The-Movie-PC-v0.2.1-Windows-x64.zip`. Instaladores `.exe` não
+A distribuição pública da v0.2.2 é exclusivamente
+`Power-Rangers-The-Movie-PC-v0.2.2-Windows-x64.zip`. Instaladores `.exe` não
 são gerados nem publicados pelo fluxo normal.
 
 A integração adicionada ao repositório permite selecionar a ROM, verificá-la com o importador existente e iniciar diretamente o jogo. Também expõe **volume, áudio e V-Sync** no launcher.
